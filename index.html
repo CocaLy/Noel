@@ -1,3 +1,14 @@
+
+
+
+
+Trang Huynh
+
+
+index
+
+Xuất
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -204,8 +215,15 @@
     }
 
     let selectedDay = 20;
-    let profile = JSON.parse(localStorage.getItem("xmas_chem_profile") || "null");
-    let scores = JSON.parse(localStorage.getItem("xmas_chem_scores") || "{}"); // key: name|class|day -> score
+    let profile = null;
+    let scores = {};
+    try {
+      profile = JSON.parse(localStorage.getItem("xmas_chem_profile") || "null");
+      scores = JSON.parse(localStorage.getItem("xmas_chem_scores") || "{}");
+    } catch (e) {
+      profile = null;
+      scores = {};
+    }
 
     function getNow() {
       const v = document.getElementById("simDate").value;
